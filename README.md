@@ -1,40 +1,38 @@
-# Dev Toolkit
+# Developer Toolkit
 
-A small collection of developer utilities, scripts, and setup notes.
+A small collection of developer utilities, scripts, and setup notes. The repository is intended as a practical learning resource: each tool should explain what it does, its requirements, and its limitations.
 
-> **Project status:** Early-stage collection. Review each script before running it; the repository is not a packaged or production-ready toolkit.
+## Current scope
 
-## Current contents
+- Small command-line utilities.
+- Developer setup notes and reusable commands.
+- Basic network-information examples.
 
-### Public IP lookup
+This is a lightweight collection, not a maintained security scanner or a production platform. Review each script before running it.
 
-The current README documents a simple public-IP lookup using the `curl` command-line client:
+## Requirements
+
+Requirements depend on the individual script. Check the script's imports and instructions before installing packages or executing it.
+
+## Usage
+
+Browse the repository and run only the tool you understand and need. Prefer reading scripts first:
 
 ```sh
-curl https://ifconfig.me
+git clone https://github.com/astraquantlabs/Dev-toolkit.git
+cd Dev-toolkit
 ```
 
-This sends a request to an external service. Do not use it when your network policy prohibits external IP lookup services.
+Do not run scripts with elevated privileges unless their behavior and source have been reviewed.
 
-## Roadmap
+## Responsible use
 
-- Add a clear directory structure and document each script's purpose.
-- Add prerequisites and supported operating systems for every utility.
-- Add safe input validation and error handling.
-- Add tests for scripts that perform parsing or system operations.
-- Document external services and the data each script sends.
-
-## Safe use
-
-- Read scripts before executing them.
-- Do not run scripts with elevated privileges unless the code and need have been reviewed.
-- Do not use network utilities against systems or networks without authorization.
-- Keep credentials and personal data out of commits and issue reports.
+Network-related utilities should only be used on systems and networks you own or are explicitly authorized to assess. Do not use this repository to collect information about third parties without permission.
 
 ## Contributing
 
-Small documentation fixes and focused, tested utility improvements are welcome. Include reproduction steps and expected behavior in bug reports.
+Contributions should include a concise purpose, usage example, dependencies, error handling, and tests when applicable. Keep tools small and avoid adding secrets or personal data.
 
 ## License
 
-See the repository's LICENSE, if present.
+See the repository's `LICENSE` file, if present.
