@@ -1,38 +1,43 @@
-# Developer Toolkit
+# Dev Toolkit
 
-A small collection of developer utilities, scripts, and setup notes. The repository is intended as a practical learning resource: each tool should explain what it does, its requirements, and its limitations.
+A small collection of shell utilities and setup notes for Linux developers.
 
-## Current scope
+## Contents
 
-- Small command-line utilities.
-- Developer setup notes and reusable commands.
-- Basic network-information examples.
-
-This is a lightweight collection, not a maintained security scanner or a production platform. Review each script before running it.
+| Path | Purpose |
+|---|---|
+| `scripts/ip-info.sh` | Prints the public IP address using curl |
+| `scripts/port-scan.sh` | Runs an Nmap scan against localhost |
+| `guides/setup.md` | Initial developer-tool setup notes |
 
 ## Requirements
 
-Requirements depend on the individual script. Check the script's imports and instructions before installing packages or executing it.
+- Bash
+- `curl` for the IP information script
+- `nmap` for the localhost port-scan script
+- Linux or a compatible shell environment
 
 ## Usage
 
-Browse the repository and run only the tool you understand and need. Prefer reading scripts first:
+Run scripts from the repository root:
 
-```sh
-git clone https://github.com/astraquantlabs/Dev-toolkit.git
-cd Dev-toolkit
+```bash
+bash scripts/ip-info.sh
+bash scripts/port-scan.sh
 ```
 
-Do not run scripts with elevated privileges unless their behavior and source have been reviewed.
+The IP information script contacts the external service at `ifconfig.me`; your public IP address is therefore disclosed to that service.
 
-## Responsible use
+The port-scan script targets `localhost`. Only scan systems and networks you own or have explicit permission to assess. Do not modify the target to scan third-party systems without authorization.
 
-Network-related utilities should only be used on systems and networks you own or are explicitly authorized to assess. Do not use this repository to collect information about third parties without permission.
+## Limitations
+
+This repository is a small utility collection, not a maintained security suite. Review scripts before running them, verify external services independently, and do not run commands with elevated privileges unless you understand why they are required.
 
 ## Contributing
 
-Contributions should include a concise purpose, usage example, dependencies, error handling, and tests when applicable. Keep tools small and avoid adding secrets or personal data.
+Keep scripts short, explain dependencies, quote shell variables, check command failures, and document network requests and data exposure. Test changes on a disposable environment.
 
 ## License
 
-See the repository's `LICENSE` file, if present.
+No license file is currently documented in this repository. Until a license is added by the copyright holder, do not assume the contents are licensed for reuse or redistribution.
