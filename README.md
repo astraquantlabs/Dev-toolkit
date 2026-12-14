@@ -1,43 +1,45 @@
 # Dev Toolkit
 
-A small collection of shell utilities and setup notes for Linux developers.
+A small collection of shell utilities and setup notes for everyday developer workflows.
 
-## Contents
+## Repository contents
 
 | Path | Purpose |
 |---|---|
-| `scripts/ip-info.sh` | Prints the public IP address using curl |
-| `scripts/port-scan.sh` | Runs an Nmap scan against localhost |
-| `guides/setup.md` | Initial developer-tool setup notes |
+| [scripts/ip-info.sh](scripts/ip-info.sh) | Displays the public IP address returned by the configured IP-information service |
+| [scripts/port-scan.sh](scripts/port-scan.sh) | Runs an Nmap scan against localhost only |
+| [guides/setup.md](guides/setup.md) | Basic developer environment setup notes |
 
 ## Requirements
 
 - Bash
 - `curl` for the IP information script
-- `nmap` for the localhost port-scan script
-- Linux or a compatible shell environment
+- Nmap for the localhost port-scan script
+- A Linux-like shell environment
+
+Install dependencies using your operating system's trusted package manager. Review each script before running it.
 
 ## Usage
 
-Run scripts from the repository root:
+Run a script from the repository root:
 
 ```bash
 bash scripts/ip-info.sh
 bash scripts/port-scan.sh
 ```
 
-The IP information script contacts the external service at `ifconfig.me`; your public IP address is therefore disclosed to that service.
+The port-scan script is intentionally scoped to localhost. Do not modify it to scan networks or systems unless you own them or have explicit authorization to assess them.
 
-The port-scan script targets `localhost`. Only scan systems and networks you own or have explicit permission to assess. Do not modify the target to scan third-party systems without authorization.
+## Safety and privacy
 
-## Limitations
-
-This repository is a small utility collection, not a maintained security suite. Review scripts before running them, verify external services independently, and do not run commands with elevated privileges unless you understand why they are required.
+- The IP-information script sends a request to an external service; review that service's privacy policy if this matters to your use case.
+- Network diagnostic output can reveal details about your device or services. Do not publish it without reviewing it.
+- Scripts are provided as learning examples. Inspect commands and dependencies before execution.
 
 ## Contributing
 
-Keep scripts short, explain dependencies, quote shell variables, check command failures, and document network requests and data exposure. Test changes on a disposable environment.
+Keep scripts narrowly scoped, quote shell variables, handle command failures, and document external network requests. Include a safe test or reproducible verification command for behavior changes.
 
 ## License
 
-No license file is currently documented in this repository. Until a license is added by the copyright holder, do not assume the contents are licensed for reuse or redistribution.
+See the repository's license file.
